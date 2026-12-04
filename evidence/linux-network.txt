@@ -1,0 +1,21 @@
+2026-12-04T22:02:24+02:00
+user: Racheal
+hostname: IGIHOZO
+uid=1003(Racheal) gid=986(coursedesk-dev) groups=986(coursedesk-dev),27(sudo),100(users),1003(Racheal),1004(docker)
+lo               UNKNOWN        127.0.0.1/8 10.255.255.254/32 ::1/128 
+eth0             UP             172.30.9.62/20 fe80::215:5dff:fe06:4fd5/64 
+docker0          DOWN           172.17.0.1/16 fe80::540f:ccff:fe5f:3027/64 
+br-c40b27da4dbf  UP             172.18.0.1/16 fe80::64b0:97ff:fe8a:8fe4/64 
+vethe919b51@if2  UP             fe80::48d2:b5ff:fe0a:8b67/64 
+veth4af1d52@if2  UP             fe80::78c1:d5ff:fe70:4602/64 
+default via 172.30.0.1 dev eth0 proto kernel onlink 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+172.18.0.0/16 dev br-c40b27da4dbf proto kernel scope link src 172.18.0.1 
+172.30.0.0/20 dev eth0 proto kernel scope link src 172.30.9.62 
+State  Recv-Q Send-Q  Local Address:Port Peer Address:Port
+LISTEN 0      1000   10.255.255.254:53        0.0.0.0:*   
+LISTEN 0      4096       127.0.0.54:53        0.0.0.0:*   
+LISTEN 0      4096        127.0.0.1:3000      0.0.0.0:*   
+LISTEN 0      4096          0.0.0.0:22        0.0.0.0:*   
+LISTEN 0      4096    127.0.0.53%lo:53        0.0.0.0:*   
+LISTEN 0      4096             [::]:22           [::]:*   
