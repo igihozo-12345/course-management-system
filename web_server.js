@@ -375,7 +375,7 @@ function createServer() {
 if (require.main === module) {
   const server = createServer();
   initializeDatabase().then(() => {
-    server.listen(PORT, "127.0.0.1", () => {
+    server.listen(PORT, "0.0.0.0", () => {
       console.log(`Course Management System available at http://localhost:${PORT}`);
     });
   }).catch(async (error) => {
