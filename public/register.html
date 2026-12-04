@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Create Student Account | CourseDesk</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/register.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Course Management home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>Course<span class="brand-light">Desk</span></span>
+      </a>
+      <a class="header-link" href="/">Sign in</a>
+      <span class="local-label"><span class="status-dot"></span> Student account</span>
+    </header>
+
+    <main class="page register-page">
+      <section class="intro register-intro">
+        <div>
+          <p class="eyebrow">STUDENT PORTAL</p>
+          <h1>Start your learning journey.</h1>
+          <p class="intro-copy">Create your student profile, explore the course catalogue, and keep track of your registrations.</p>
+        </div>
+      </section>
+
+      <section class="register-card panel" aria-labelledby="registration-heading">
+        <div class="register-heading">
+          <div class="heading-icon registration-icon" aria-hidden="true">✓</div>
+          <div>
+            <h2 id="registration-heading">Create your account</h2>
+            <p>Use your email to sign in to CourseDesk.</p>
+          </div>
+        </div>
+        <form id="registration-form" class="register-form">
+          <label class="registration-field">
+            <span>Full name</span>
+            <input name="name" autocomplete="name" placeholder="Enter your full name" required maxlength="120">
+          </label>
+          <label class="registration-field">
+            <span>Email address</span>
+            <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254">
+          </label>
+          <label class="registration-field">
+            <span>Password <small>At least 10 characters</small></span>
+            <input name="password" type="password" autocomplete="new-password" placeholder="Create a password" required minlength="10" maxlength="128">
+          </label>
+          <label class="registration-field">
+            <span>Confirm password</span>
+            <input name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter your password" required minlength="10" maxlength="128">
+          </label>
+          <button class="button button-primary registration-submit" type="submit">Create student account</button>
+        </form>
+        <p id="registration-message" class="registration-message" role="status" aria-live="polite"></p>
+        <p class="auth-switch">Already registered? <a href="/">Sign in</a></p>
+      </section>
+      <footer>CourseDesk <span>·</span> Student accounts use secure password hashing.</footer>
+    </main>
+  </body>
+</html>

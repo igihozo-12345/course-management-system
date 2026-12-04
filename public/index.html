@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>CourseDesk</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="CourseDesk home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>Course<span class="brand-light">Desk</span></span>
+      </a>
+      <div id="account-bar" class="account-bar" hidden>
+        <span id="account-name"></span>
+        <span id="role-badge" class="role-badge"></span>
+        <button id="logout-button" class="button button-quiet" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <section id="login-screen" class="auth-layout">
+        <div class="auth-intro">
+          <p class="eyebrow">YOUR ACADEMIC WORKSPACE</p>
+          <h1>Learning, organized.</h1>
+          <p class="intro-copy">Manage courses, keep track of enrollment, and stay up to date from one place.</p>
+          <div class="auth-benefits">
+            <span><span class="benefit-check">✓</span> One place for courses and registrations</span>
+            <span><span class="benefit-check">✓</span> Clear enrollment and waitlist status</span>
+          </div>
+        </div>
+        <section class="auth-card panel" aria-labelledby="login-heading">
+          <div class="auth-card-heading">
+            <span class="heading-icon" aria-hidden="true">↗</span>
+            <div>
+              <h2 id="login-heading">Welcome back</h2>
+              <p>Sign in to your CourseDesk account.</p>
+            </div>
+          </div>
+          <form id="login-form" class="stack-form">
+            <label>Email address
+              <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254">
+            </label>
+            <label>Password
+              <input name="password" type="password" autocomplete="current-password" placeholder="Your password" required maxlength="128">
+            </label>
+            <button class="button button-primary" type="submit">Sign in</button>
+          </form>
+          <p id="login-message" class="form-message" role="status" aria-live="polite"></p>
+          <p class="auth-switch">New student? <a href="/register.html">Create an account</a></p>
+        </section>
+      </section>
+
+      <section id="dashboard-screen" hidden>
+        <section class="dashboard-intro">
+          <div>
+            <p id="dashboard-eyebrow" class="eyebrow">ACADEMIC OVERVIEW</p>
+            <h1 id="dashboard-heading">Your dashboard</h1>
+            <p id="dashboard-copy" class="intro-copy"></p>
+          </div>
+          <span id="dashboard-date" class="date-chip"></span>
+        </section>
+        <p id="dashboard-message" class="message" role="status" aria-live="polite"></p>
+        <section class="summary dashboard-summary" aria-label="Dashboard overview">
+          <div class="summary-card">
+            <span class="summary-icon courses-icon" aria-hidden="true">▤</span>
+            <span id="stat-one-label" class="summary-label">Courses</span>
+            <strong id="stat-one">0</strong>
+          </div>
+          <div class="summary-card">
+            <span class="summary-icon students-icon" aria-hidden="true">♧</span>
+            <span id="stat-two-label" class="summary-label">Enrolled</span>
+            <strong id="stat-two">0</strong>
+          </div>
+          <div class="summary-card">
+            <span class="summary-icon credits-icon" aria-hidden="true">⌛</span>
+            <span id="stat-three-label" class="summary-label">Waitlisted</span>
+            <strong id="stat-three">0</strong>
+          </div>
+        </section>
+
+        <section id="admin-view" hidden>
+          <div class="dashboard-grid">
+            <aside class="form-panel panel">
+              <div class="panel-heading">
+                <div class="heading-icon" aria-hidden="true">+</div>
+                <div>
+                  <h2 id="course-form-heading">Add a course</h2>
+                  <p>Set the course details and seat limit.</p>
+                </div>
+              </div>
+              <form id="course-form" class="stack-form">
+                <label>Course code
+                  <input name="code" placeholder="e.g. CS101" required maxlength="40">
+                </label>
+                <label>Course name
+                  <input name="name" placeholder="e.g. Introduction to Computing" required maxlength="120">
+                </label>
+                <label>Teacher
+                  <input name="teacher" placeholder="Instructor name" required maxlength="120">
+                </label>
+                <div class="form-row">
+                  <label>Credits
+                    <input name="credits" type="number" min="1" max="4294967295" step="1" required>
+                  </label>
+                  <label>Seat capacity
+                    <input name="capacity" type="number" min="1" max="4294967295" step="1" value="30" required>
+                  </label>
+                </div>
+                <div class="form-actions">
+                  <button id="save-course-button" class="button button-primary" type="submit">Add course</button>
+                  <button id="cancel-course-edit" class="button button-quiet" type="button" hidden>Cancel</button>
+                </div>
+              </form>
+            </aside>
+
+            <section class="content-panel panel" aria-labelledby="courses-heading">
+              <div class="section-heading">
+                <div>
+                  <h2 id="courses-heading">Course catalogue</h2>
+                  <p>Manage course details, rosters, and available seats.</p>
+                </div>
+                <label class="search-box">
+                  <span class="search-icon" aria-hidden="true">⌕</span>
+                  <input id="course-search" type="search" placeholder="Search courses..." aria-label="Search courses">
+                </label>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Course</th><th>Teacher</th><th>Seats</th><th>Roster</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+                  <tbody id="admin-course-list"></tbody>
+                </table>
+                <div id="admin-course-empty" class="empty-state" hidden>
+                  <span class="empty-icon" aria-hidden="true">▤</span>
+                  <h3>No courses yet</h3>
+                  <p>Add the first course to open registration.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="management-grid">
+            <section class="content-panel panel" aria-labelledby="registrations-heading">
+              <div class="section-heading">
+                <div>
+                  <h2 id="registrations-heading">Registrations</h2>
+                  <p>Review enrollment and promote students from the waitlist.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Student</th><th>Course</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
+                  <tbody id="admin-enrollment-list"></tbody>
+                </table>
+                <div id="admin-enrollment-empty" class="empty-state" hidden>
+                  <h3>No student registrations</h3>
+                  <p>Student sign-ups will appear here.</p>
+                </div>
+              </div>
+            </section>
+            <section class="content-panel panel" aria-labelledby="students-heading">
+              <div class="section-heading">
+                <div>
+                  <h2 id="students-heading">Student directory</h2>
+                  <p>Student profiles registered in CourseDesk.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Name</th><th>Email</th></tr></thead>
+                  <tbody id="student-directory"></tbody>
+                </table>
+                <div id="student-directory-empty" class="empty-state" hidden>
+                  <h3>No student profiles yet</h3>
+                  <p>New student accounts will appear here.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="student-view" hidden>
+          <section class="profile-panel panel" aria-labelledby="profile-heading">
+            <div class="section-heading">
+              <div>
+                <h2 id="profile-heading">Your profile</h2>
+                <p>Keep your name and contact email up to date.</p>
+              </div>
+            </div>
+            <form id="profile-form" class="profile-form">
+              <label class="registration-field">Full name
+                <input name="name" required maxlength="120">
+              </label>
+              <label class="registration-field">Email address
+                <input name="email" type="email" required maxlength="254">
+              </label>
+              <button class="button button-primary" type="submit">Save profile</button>
+            </form>
+          </section>
+
+          <section class="content-panel panel student-courses-panel" aria-labelledby="student-courses-heading">
+            <div class="section-heading">
+              <div>
+                <h2 id="student-courses-heading">Explore courses</h2>
+                <p>Join a course or enter its waitlist if all seats are taken.</p>
+              </div>
+              <label class="search-box">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input id="student-course-search" type="search" placeholder="Search courses..." aria-label="Search courses">
+              </label>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Course</th><th>Teacher</th><th>Seats</th><th>Waitlist</th><th><span class="visually-hidden">Action</span></th></tr></thead>
+                <tbody id="student-course-list"></tbody>
+              </table>
+              <div id="student-course-empty" class="empty-state" hidden>
+                <h3>No courses available</h3>
+                <p>Check back when the catalogue has been updated.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="content-panel panel" aria-labelledby="my-enrollments-heading">
+            <div class="section-heading">
+              <div>
+                <h2 id="my-enrollments-heading">My registrations</h2>
+                <p>See your current enrollment and waitlist status.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Course</th><th>Teacher</th><th>Status</th><th><span class="visually-hidden">Action</span></th></tr></thead>
+                <tbody id="my-enrollment-list"></tbody>
+              </table>
+              <div id="my-enrollment-empty" class="empty-state" hidden>
+                <h3>You have no registrations yet</h3>
+                <p>Choose a course above to get started.</p>
+              </div>
+            </div>
+          </section>
+        </section>
+      </section>
+      <footer>CourseDesk <span>·</span> Secure sign-in and course registration.</footer>
+    </main>
+  </body>
+</html>
